@@ -1,110 +1,80 @@
-# Regreso a Clase
 
-**Regreso a Clase** is an interactive virtual reality (VR) classroom experience developed in Unity for **Meta Quest 3**. The player explores a classroom, interacts with objects, and completes a timed activity by returning five books to their designated bookshelf locations.
+# Regreso a Clase VR
 
-The experience includes XR object grabbing, visual feedback, snap-zone placement animations, sound effects, a countdown timer, a progress counter, and menus for starting, restarting, viewing credits, and displaying victory or defeat.
+## 1. Project Title and Brief Description
 
-## Technologies Used
+**Regreso a Clase VR** is an interactive virtual reality classroom experience developed for Meta Quest 3.
 
-| Technology | Purpose |
-| --- | --- |
-| **Unity 6.3 LTS (6000.3.22f1)** | Development engine and Android build pipeline. |
-| **C#** | Gameplay logic, UI management, object interactions, and snap-zone behavior. |
-| **XR Interaction Toolkit** | XR grab interactions, interactors, and interaction events. |
-| **OpenXR Plugin** | XR runtime integration and headset/controller tracking. |
-| **Unity Input System** | Input actions for the headset, controllers, and UI. |
-| **Meta Quest SDK / Meta XR integration** | Meta Quest support through OpenXR; Meta XR Simulator was used during development. Check `Packages/manifest.json` to identify any separately installed Meta SDK packages and their exact versions. |
-| **TextMeshPro** | Timer and book-counter text. |
-| **Android SDK / NDK / OpenJDK** | Tools required to compile and deploy the APK. |
+The player must collect five books scattered around a classroom and place them in their corresponding bookshelf locations within 90 seconds.
 
-### Main Features
+The experience includes object grabbing, snap-zone interactions, visual highlighting, sound effects, a countdown timer, and a progress counter. The game also features main menu, credits, victory, and defeat screens.
 
-- Pick up and release interactive classroom objects, including an eraser and books.
-- Highlight each book's destination while it is held.
-- Place books into matching bookshelf snap zones with smooth animation and sound.
-- Complete the five-book activity within a **90-second** time limit.
-- Display remaining time and placement progress.
-- Show victory or defeat panels and allow the experience to restart.
-- Use world-space UI menus in VR.
+## 2. Technologies Used
 
-## How to Build and Install the APK
+- **Unity 6.3 LTS (6000.3.22f1):** Game engine used to develop the virtual reality environment.
+- **C#:** Programming language used to implement game mechanics, interactions, and user interface management.
+- **XR Interaction Toolkit 3.5.1:** Framework used for object grabbing, controller interactions, and XR ray interaction.
+- **OpenXR Plugin 1.17.1:** Enables virtual reality device tracking and input management.
+- **Meta OpenXR 2.5.1:** Provides Meta Quest integration through OpenXR.
+- **Meta XR Simulator 81.0.0:** Used to simulate headset and controller interactions during development.
+- **Unity Input System:** Handles input actions from the headset and controllers.
+- **TextMeshPro:** Displays the countdown timer and book placement counter.
+
+## 3. How to Build and Install the APK
 
 ### Requirements
 
-- Unity Hub and **Unity 6.3 LTS** with **Android Build Support**, **Android SDK & NDK Tools**, and **OpenJDK** installed.
-- A Meta Quest 3 headset with **Developer Mode** enabled.
-- A compatible USB data cable and Android Debug Bridge (`adb`), or a supported Quest deployment tool.
+- Unity 6.3 LTS with Android Build Support installed.
+- Android SDK, NDK, and OpenJDK.
+- Meta Quest 3 with Developer Mode enabled.
+- USB cable for connecting the headset to the computer.
 
-### Build in Unity
+### Build the APK
 
-1. Clone or download this repository and open its project folder in Unity Hub.
-2. Use the Unity Editor version shown in `ProjectSettings/ProjectVersion.txt`.
-3. Allow Unity to import the project's packages. Review package versions in `Packages/manifest.json`.
-4. Open **File > Build Profiles**, select or create an **Android** profile, and activate it.
-5. In **Project Settings > XR Plug-in Management > Android**, make sure **OpenXR** and the Meta Quest features required by the project are enabled.
-6. In Android Player Settings, verify **IL2CPP** and **ARM64**. Ensure the **Input System** is enabled.
-7. Include the main classroom scene in the build scene list and verify it is enabled.
-8. Configure an APK build rather than an Android App Bundle (`.aab`). If applicable, disable **Build App Bundle (Google Play)**.
-9. Select **Build**, choose an output location, and generate the `.apk` file.
+1. Download or clone the GitHub repository.
+2. Open the project using Unity Hub with Unity 6.3 LTS.
+3. Go to **File > Build Profiles**.
+4. Select **Android** as the target platform.
+5. Verify that OpenXR and Meta Quest support are enabled in XR Plug-in Management.
+6. Configure the scripting backend as **IL2CPP** and enable **ARM64**.
+7. Make sure the main classroom scene is included in the build.
+8. Click **Build** to generate the APK file.
 
 ### Install on Meta Quest 3
 
-1. Enable **Developer Mode** for the headset through the Meta developer setup.
-2. Connect the headset to the computer using a USB data cable and approve the USB debugging request inside the headset.
-3. Check that ADB detects the device:
+1. Enable Developer Mode on the Meta Quest 3.
+2. Connect the headset to the computer using a USB cable.
+3. Allow USB debugging permissions on the headset.
+4. In Unity, use **Build And Run** to install and launch the application directly.
 
-   ```bash
-   adb devices
-   ```
+Alternatively, install the generated APK using Android Debug Bridge:
 
-4. Install the generated application:
+```bash
+adb install -r RegresoAClase.apk
+```
 
-   ```bash
-   adb install -r "path/to/RegresoAClase.apk"
-   ```
+5. Launch the application from the headset's application library.
 
-5. Launch the application from the headset's application library (the **Unknown Sources** section or equivalent, depending on the headset interface).
+## 4. Known Issues and Future Improvements
 
-**Alternative:** When Unity recognizes the headset as an Android device, use **Build And Run** in the Android build profile to deploy directly.
+### Known Issues
 
-## Known Issues and Future Improvements
-
-### Known Issues / Development Notes
-
-- **No current blocking issue has been reported** in the Meta Quest 3 build tested by the developer.
-- During development, headset/controller tracking and UI ray interaction required troubleshooting. These behaviors should be regression-tested whenever OpenXR, XR Interaction Toolkit, or input mappings are changed.
-- Running more than one XR simulation/input source simultaneously can complicate testing. Use the intended runtime and confirm which input devices are active.
-- The experience is targeted at Meta Quest 3; compatibility and performance on other devices have not been verified.
+- Headset and controller tracking issues occurred during development and were resolved through OpenXR and XR input configuration.
+- UI ray interaction initially presented detection problems with world-space buttons.
+- The final version was successfully tested on Meta Quest 3.
 
 ### Future Improvements
 
-- Add optional aim assistance and larger interaction targets for more accessible UI selection.
-- Improve interaction feedback with controller haptics and additional visual/audio cues.
-- Expand the activity with more classroom challenges and adjustable difficulty levels.
-- Perform additional performance and usability testing across Quest devices.
+- Improve XR ray precision and add aiming assistance for UI buttons.
+- Add haptic feedback when grabbing and placing objects.
+- Include additional classroom activities and interactive objects.
+- Introduce different difficulty levels and customizable time limits.
+- Optimize performance and expand compatibility with other VR devices.
 
-## AI Tools Used — Declaration Summary
+## 5. AI Tools Used — Declaration Summary
 
-**OpenAI ChatGPT** was used as a development assistant to help explain XR concepts, troubleshoot Unity/OpenXR behavior, draft and document C# scripts, and prepare technical documentation.
+**OpenAI ChatGPT** was used as an AI development assistant during the project.
 
-The project developer integrated, configured, tested, and validated the final experience in Unity and on Meta Quest 3. AI-assisted suggestions were reviewed and adapted during development. This declaration covers the AI assistance documented for this project; any other AI tools used should be added here before submission.
+It supported C# script development, code documentation, troubleshooting of Unity XR Interaction Toolkit and OpenXR configurations, and the preparation of technical documentation.
 
-## Project Structure
-
-The Unity project should include these version-controlled directories:
-
-```text
-Assets/             Scenes, scripts, prefabs, models, textures, and other assets
-Packages/           Unity package manifest and package lock
-ProjectSettings/     Unity project settings
-README.md           Technical documentation
-.gitignore          Git exclusions for generated and local files
-```
-
-Unity-generated folders such as `Library/`, `Temp/`, `Logs/`, and `UserSettings/` are intentionally excluded. Keep Unity `.meta` files in version control so asset references remain valid.
-
-## Documentation and References
-
-- [Unity Manual — Build Profiles](https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-settings/create-build-profile)
-- [Meta — Android Debug Bridge](https://developers.meta.com/vr/documentation/unity/ts-adb/)
-- [GitHub — Adding an existing local project](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+The generated suggestions and code were reviewed, implemented, and tested by the developer in Unity and on Meta Quest 3.
