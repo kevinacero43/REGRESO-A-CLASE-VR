@@ -1,0 +1,41 @@
+# Unity generated data (do not commit)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Generated Android and exported build output
+/*.apk
+/*.aab
+/[Ee]xported[Pp]roject/
+
+# IDE and operating system files
+.vs/
+.vscode/
+.idea/
+.gradle/
+.DS_Store
+Thumbs.db
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.tmp
+*.bak
+*.opendb
+*.VC.db
+
+# Unity/Visual Studio generated cache and crash reports
+sysinfo.txt
+*.stackdump
+
+# Keep Assets/, Packages/, ProjectSettings/, and their .meta files tracked.
