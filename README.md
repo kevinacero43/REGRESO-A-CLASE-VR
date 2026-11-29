@@ -3,11 +3,12 @@
 
 ## 1. Project Title and Brief Description
 
-**Regreso a Clase VR** is an interactive virtual reality classroom experience developed for Meta Quest 3.
+Regreso a Clase VR is an interactive virtual reality classroom experience developed for Meta Quest headsets.
 
-The player must collect five books scattered around a classroom and place them in their corresponding bookshelf locations within 90 seconds.
+The player must collect five books scattered throughout a classroom and place them on their respective shelves within 1 minute and 30 seconds.
 
 The experience includes object grabbing, snap-zone interactions, visual highlighting, sound effects, a countdown timer, and a progress counter. The game also features main menu, credits, victory, and defeat screens.
+
 
 ## 2. Technologies Used
 
@@ -26,7 +27,6 @@ The experience includes object grabbing, snap-zone interactions, visual highligh
 
 - Unity 6.3 LTS with Android Build Support installed.
 - Android SDK, NDK, and OpenJDK.
-- Meta Quest 3 with Developer Mode enabled.
 - USB cable for connecting the headset to the computer.
 
 ### Build the APK
@@ -40,9 +40,9 @@ The experience includes object grabbing, snap-zone interactions, visual highligh
 7. Make sure the main classroom scene is included in the build.
 8. Click **Build** to generate the APK file.
 
-### Install on Meta Quest 3
+### Install on Meta Quest
 
-1. Enable Developer Mode on the Meta Quest 3.
+1. Enable Developer Mode on the Meta Quest.
 2. Connect the headset to the computer using a USB cable.
 3. Allow USB debugging permissions on the headset.
 4. In Unity, use **Build And Run** to install and launch the application directly.
@@ -61,7 +61,7 @@ adb install -r RegresoAClase.apk
 
 - Headset and controller tracking issues occurred during development and were resolved through OpenXR and XR input configuration.
 - UI ray interaction initially presented detection problems with world-space buttons.
-- The final version was successfully tested on Meta Quest 3.
+- The final version was successfully tested on Meta Quest 2.
 
 ### Future Improvements
 
@@ -71,10 +71,10 @@ adb install -r RegresoAClase.apk
 - Introduce different difficulty levels and customizable time limits.
 - Optimize performance and expand compatibility with other VR devices.
 
-## 5. AI Tools Used — Declaration Summary
+## 5. AI Tools Used
 
 **OpenAI ChatGPT** was used as an AI development assistant during the project.
 
-It supported C# script development, code documentation, troubleshooting of Unity XR Interaction Toolkit and OpenXR configurations, and the preparation of technical documentation.
+It supported C# script development, code documentation and troubleshooting of Unity XR Interaction Toolkit and OpenXR configurations.
 
-The generated suggestions and code were reviewed, implemented, and tested by the developer in Unity and on Meta Quest 3.
+The generated suggestions and code were reviewed, implemented, and tested.
